@@ -1,0 +1,197 @@
+# The NIRUTANK campaign: missions against the computer, in order. A mission
+# opens when the one before it is won. `unlocks` lists what winning it
+# earns for skirmish and network games: theatre ids (their `unlock` key)
+# and vehicle ids. `extras` are vehicles both sides bring on top of the
+# board size's roster. Levels: easy, normal, hard.
+
+[[mission]]
+id = "forest-1"
+theatre = "forest"
+title = "FIRST LIGHT"
+size = 8
+level = "easy"
+briefing = [
+  "Morning mist over the fields. Enemy scouts are",
+  "hiding somewhere in the woods across the valley.",
+  "Find them before they find you.",
+]
+
+[[mission]]
+id = "forest-2"
+theatre = "forest"
+title = "TREE LINE"
+size = 10
+level = "easy"
+briefing = [
+  "A full column has dug in along the tree line.",
+  "Shells into the forest only show as uncertain:",
+  "fire twice, or send a drone, to be sure.",
+]
+
+[[mission]]
+id = "forest-3"
+theatre = "forest"
+title = "THE LAKE ROAD"
+size = 10
+level = "normal"
+unlocks = ["fjord"]
+briefing = [
+  "Their commander guards the road between the lakes.",
+  "Hills protect a dug-in vehicle: two hits per cell.",
+  "Win here and the fjords lie open.",
+]
+
+[[mission]]
+id = "fjord-1"
+theatre = "fjord"
+title = "COLD WATER"
+size = 10
+level = "normal"
+extras = ["antiair"]
+unlocks = ["antiair"]
+briefing = [
+  "Mountains and fjords. Both sides bring ANTI-AIR:",
+  "a drone flying within one cell of it is shot down,",
+  "but that tells you where to look.",
+]
+
+[[mission]]
+id = "fjord-2"
+theatre = "fjord"
+title = "HIGH PASS"
+size = 10
+level = "normal"
+extras = ["antiair"]
+briefing = [
+  "The pass is all rock. Expect them dug in on the",
+  "slopes: every cell on a hill needs two hits.",
+]
+
+[[mission]]
+id = "fjord-3"
+theatre = "fjord"
+title = "THE NARROWS"
+size = 12
+level = "normal"
+extras = ["antiair"]
+unlocks = ["desert"]
+briefing = [
+  "A wider front along the narrows. Use smoke to",
+  "cover a damaged vehicle before they finish it.",
+]
+
+[[mission]]
+id = "desert-1"
+theatre = "desert"
+title = "OPEN SAND"
+size = 10
+level = "normal"
+extras = ["artillery"]
+unlocks = ["artillery"]
+briefing = [
+  "Nowhere to hide but the dunes. Both sides bring",
+  "ARTILLERY: while it stands, fire two shells in one",
+  "turn (key 5), then three turns to reload.",
+]
+
+[[mission]]
+id = "desert-2"
+theatre = "desert"
+title = "THE OASIS"
+size = 12
+level = "normal"
+extras = ["artillery", "antiair"]
+briefing = [
+  "The palm groves hide like forest. Their artillery",
+  "and anti-air are both out there. Find the guns first.",
+]
+
+[[mission]]
+id = "desert-3"
+theatre = "desert"
+title = "DUNE SEA"
+size = 12
+level = "hard"
+extras = ["artillery", "antiair"]
+unlocks = ["city"]
+briefing = [
+  "A hard enemy now: it reads every hit and closes in.",
+  "Spread out, use your drones, keep the guns busy.",
+]
+
+[[mission]]
+id = "city-1"
+theatre = "city"
+title = "OUTSKIRTS"
+size = 12
+level = "normal"
+extras = ["carrier"]
+unlocks = ["carrier"]
+briefing = [
+  "The town is rubble. Ruins take two hits a cell and",
+  "cluster splash does nothing there. Both sides bring",
+  "an ARMOURED CARRIER: two hits on every cell.",
+]
+
+[[mission]]
+id = "city-2"
+theatre = "city"
+title = "THE BRIDGES"
+size = 12
+level = "hard"
+extras = ["carrier", "artillery"]
+briefing = [
+  "Fight along the river. Direct hits only in the",
+  "ruins: save the clusters for open ground.",
+]
+
+[[mission]]
+id = "city-3"
+theatre = "city"
+title = "OLD TOWN"
+size = 12
+level = "hard"
+extras = ["carrier", "artillery", "antiair"]
+unlocks = ["winter"]
+briefing = [
+  "Their whole column hides in the old town. Take it",
+  "and the road north into winter is yours.",
+]
+
+[[mission]]
+id = "winter-1"
+theatre = "winter"
+title = "FIRST SNOW"
+size = 12
+level = "normal"
+extras = ["snowcat"]
+unlocks = ["snowcat"]
+briefing = [
+  "A storm drifts across the front: results under it",
+  "show as uncertain and drones see nothing. Only the",
+  "SNOW TRACKER can stand on the frozen lakes.",
+]
+
+[[mission]]
+id = "winter-2"
+theatre = "winter"
+title = "WHITEOUT"
+size = 14
+level = "hard"
+extras = ["snowcat", "antiair"]
+briefing = [
+  "The long front. Watch the storm move and fire",
+  "where it has just passed.",
+]
+
+[[mission]]
+id = "winter-3"
+theatre = "winter"
+title = "THE LAST WINTER"
+size = 14
+level = "hard"
+extras = ["snowcat", "antiair", "artillery", "carrier"]
+briefing = [
+  "Everything they have, everything you have.",
+  "End it here.",
+]

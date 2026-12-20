@@ -1,0 +1,9 @@
+# What NIRUX stages for nirutank as an app of a program generation (nirux
+# docs/design/gui-generations.md). Each source is a release asset listed in
+# SHA256SUMS; tools/release.sh publishes them and checks this file against them.
+bin nirutank
+desktop nirutank.desktop
+icon nirutank.svg
+# With the firewall on, NIRUX allows LAN games (TCP 7466, UDP 7467) from the
+# local network: app_post_nirutank in nirux src/53-apps.sh.
+post nirutank

@@ -1,0 +1,30 @@
+# NIRUTANK board sizes: the vehicles each side hides (extra vehicles chosen
+# for a game come on top) and the limited ammunition.
+
+[[size]]
+n = 8
+name = "QUICK"
+minutes = 5
+roster = ["jeep", "truck", "tank", "radar"]
+ammo = { cluster = 1, drone = 1, smoke = 1 }
+
+[[size]]
+n = 10
+name = "STANDARD"
+minutes = 10
+roster = ["jeep", "truck", "tank", "command", "radar"]
+ammo = { cluster = 2, drone = 2, smoke = 1 }
+
+[[size]]
+n = 12
+name = "TACTICAL"
+minutes = 15
+roster = ["jeep", "truck", "truck", "tank", "command", "radar"]
+ammo = { cluster = 3, drone = 2, smoke = 2 }
+
+[[size]]
+n = 14
+name = "LONG"
+minutes = 25
+roster = ["jeep", "jeep", "truck", "truck", "tank", "tank", "command", "radar"]
+ammo = { cluster = 4, drone = 3, smoke = 2 }

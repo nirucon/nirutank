@@ -1,0 +1,83 @@
+# NIRUTANK vehicles. `cells` draws the shape, one string per row, `#` for a
+# cell. `sprite` picks a built-in drawing (jeep, truck, tank, command,
+# radar, antiair, artillery, carrier, snowcat; anything else gets a plain
+# hull). A vehicle with `unlock = true` must be earned in the campaign
+# before skirmish and network games offer it.
+#
+#   armour   hits each of its cells needs (terrain armour counts too; the
+#            higher one wins)
+#   tags     free words that terrain rules refer to (see terrain.toml)
+#   ability  "antiair": shoots down enemy drones whose area comes within
+#            `range` cells of it; "barrage": its owner may fire `shots`
+#            shells in one turn, then waits `cooldown` turns
+
+[[vehicle]]
+id = "jeep"
+name = "JEEP"
+cells = ["##"]
+sprite = "jeep"
+description = "A fast scout car. Two cells."
+
+[[vehicle]]
+id = "truck"
+name = "TRUCK"
+cells = ["###"]
+sprite = "truck"
+description = "A supply truck. Three cells."
+
+[[vehicle]]
+id = "tank"
+name = "TANK"
+cells = ["####"]
+sprite = "tank"
+description = "A battle tank. Four cells."
+
+[[vehicle]]
+id = "command"
+name = "COMMAND VEHICLE"
+cells = ["#####"]
+sprite = "command"
+description = "The long command vehicle with its antennas. Five cells."
+
+[[vehicle]]
+id = "radar"
+name = "RADAR TRUCK"
+cells = ["###", "#.."]
+sprite = "radar"
+description = "A truck with a radar dish on a trailer: an L of four cells."
+
+[[vehicle]]
+id = "antiair"
+name = "ANTI-AIR"
+cells = ["##"]
+sprite = "antiair"
+unlock = true
+ability = { kind = "antiair", range = 1 }
+description = "Twin guns that shoot down enemy drones flying within one cell of it."
+
+[[vehicle]]
+id = "artillery"
+name = "ARTILLERY"
+cells = ["###"]
+sprite = "artillery"
+unlock = true
+ability = { kind = "barrage", shots = 2, cooldown = 3 }
+description = "While it stands, fire a barrage: two shells in one turn, then three turns to reload."
+
+[[vehicle]]
+id = "carrier"
+name = "ARMOURED CARRIER"
+cells = ["###"]
+sprite = "carrier"
+armour = 2
+unlock = true
+description = "Heavy plating: every cell takes two hits."
+
+[[vehicle]]
+id = "snowcat"
+name = "SNOW TRACKER"
+cells = ["##", "##"]
+sprite = "snowcat"
+tags = ["tracked"]
+unlock = true
+description = "A tracked snow vehicle, the only one that can stand on frozen lakes."

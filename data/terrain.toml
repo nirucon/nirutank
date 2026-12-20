@@ -1,0 +1,78 @@
+# NIRUTANK terrain. Every map cell has one terrain type. Adding a type here
+# (and using it in theatres.toml) needs no code: `look` picks one of the
+# built-in tile drawings (open, forest, hills, water, sand, dunes, palms,
+# ruins, snow, ice; anything else is drawn as open ground).
+#
+#   armour    hits a vehicle cell standing here needs before it is destroyed
+#   hides     the first shot into a cell shows as UNCERTAIN (the canopy hides
+#             the result); the shot scorches the cell, so a second shot tells
+#   cover     cluster shell splash does no damage here (only a direct hit)
+#   vehicles  "all", "none", or "tag:NAME" (only vehicles with that tag)
+
+[[terrain]]
+id = "open"
+name = "OPEN GROUND"
+look = "open"
+description = "Fields and meadows. Nothing to hide behind."
+
+[[terrain]]
+id = "forest"
+name = "FOREST"
+look = "forest"
+hides = true
+description = "The canopy hides what a shell hits: the first shot shows as uncertain."
+
+[[terrain]]
+id = "hills"
+name = "HILLS"
+look = "hills"
+armour = 2
+description = "Dug in behind the ridge: a vehicle cell here needs two hits."
+
+[[terrain]]
+id = "water"
+name = "WATER"
+look = "water"
+vehicles = "none"
+description = "Lakes, rivers and fjords. No vehicle can stand here."
+
+[[terrain]]
+id = "sand"
+name = "SAND"
+look = "sand"
+description = "Open desert. Nothing to hide behind."
+
+[[terrain]]
+id = "dunes"
+name = "DUNES"
+look = "dunes"
+armour = 2
+description = "Hull down between the dunes: a vehicle cell here needs two hits."
+
+[[terrain]]
+id = "palms"
+name = "PALM GROVE"
+look = "palms"
+hides = true
+description = "An oasis grove hides what a shell hits, like forest."
+
+[[terrain]]
+id = "ruins"
+name = "RUINS"
+look = "ruins"
+armour = 2
+cover = true
+description = "Walls give cover: two hits per cell, and cluster splash does nothing here."
+
+[[terrain]]
+id = "snow"
+name = "SNOW"
+look = "snow"
+description = "Open snowfield. Nothing to hide behind."
+
+[[terrain]]
+id = "ice"
+name = "FROZEN LAKE"
+look = "ice"
+vehicles = "tag:tracked"
+description = "Only tracked snow vehicles dare to cross the ice."

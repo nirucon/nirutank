@@ -1,0 +1,41 @@
+# NIRUTANK ammunition. `pattern` is centred on the aimed cell.
+#
+#   effect  "damage" (shells), "reveal" (drones: show what stands there,
+#           no damage) or "smoke" (on your own sector: enemy results there
+#           show as uncertain and drones see nothing, for `turns` enemy turns)
+#   key     the key that selects it in battle
+# How many of each a side gets depends on the board size (rules.toml);
+# the first entry is the standard shell, which never runs out.
+
+[[ammo]]
+id = "shell"
+name = "SHELL"
+key = "1"
+pattern = ["#"]
+effect = "damage"
+description = "One cell. Never runs out."
+
+[[ammo]]
+id = "cluster"
+name = "CLUSTER"
+key = "2"
+pattern = [".#.", "###", ".#."]
+effect = "damage"
+description = "Five cells in a plus. Splash does nothing in ruins."
+
+[[ammo]]
+id = "drone"
+name = "DRONE"
+key = "3"
+pattern = ["###", "###", "###"]
+effect = "reveal"
+description = "Shows which of nine cells hide a vehicle. No damage. Anti-air shoots it down."
+
+[[ammo]]
+id = "smoke"
+name = "SMOKE"
+key = "4"
+pattern = ["###", "###", "###"]
+effect = "smoke"
+turns = 2
+description = "Hides nine cells of your own sector for two enemy turns."

@@ -1,0 +1,79 @@
+# NIRUTANK theatres: how a random map of each is made. A map starts as
+# `ground` everywhere; each feature then paints its terrain over about
+# `amount` per cent of the cells, in order:
+#
+#   blobs    soft clumps (forests, hills, dunes)
+#   lakes    a few round bodies
+#   river    a winding band from one edge to the opposite one
+#   fjord    long inlets reaching in from one edge
+#   blocks   city blocks with streets between them
+#   scatter  single cells here and there
+#
+# `weather = "snowstorm"` sends a band of snow drifting across both
+# sectors: results under it show as uncertain and drones see nothing.
+# `unlock` names the campaign key that makes the theatre available in
+# skirmish and network games (empty: always).
+
+[[theatre]]
+id = "forest"
+name = "FOREST"
+ground = "open"
+weather = "none"
+description = "Rolling farmland, deep woods and quiet lakes."
+features = [
+  { terrain = "forest", kind = "blobs", amount = 26 },
+  { terrain = "hills", kind = "blobs", amount = 9 },
+  { terrain = "water", kind = "lakes", amount = 7 },
+]
+
+[[theatre]]
+id = "fjord"
+name = "FJORD"
+ground = "open"
+weather = "none"
+unlock = "fjord"
+description = "Steep mountains and cold water cutting deep into the land."
+features = [
+  { terrain = "hills", kind = "blobs", amount = 28 },
+  { terrain = "forest", kind = "blobs", amount = 12 },
+  { terrain = "water", kind = "fjord", amount = 16 },
+]
+
+[[theatre]]
+id = "desert"
+name = "DESERT"
+ground = "sand"
+weather = "none"
+unlock = "desert"
+description = "Wide open sand, rolling dunes and a rare oasis."
+features = [
+  { terrain = "dunes", kind = "blobs", amount = 20 },
+  { terrain = "water", kind = "lakes", amount = 3 },
+  { terrain = "palms", kind = "scatter", amount = 6 },
+]
+
+[[theatre]]
+id = "city"
+name = "CITY"
+ground = "open"
+weather = "none"
+unlock = "city"
+description = "A ruined town by a river. The rubble gives cover."
+features = [
+  { terrain = "ruins", kind = "blocks", amount = 34 },
+  { terrain = "water", kind = "river", amount = 8 },
+  { terrain = "forest", kind = "blobs", amount = 6 },
+]
+
+[[theatre]]
+id = "winter"
+name = "WINTER"
+ground = "snow"
+weather = "snowstorm"
+unlock = "winter"
+description = "Snowfields, frozen lakes and a storm that never quite stops."
+features = [
+  { terrain = "forest", kind = "blobs", amount = 18 },
+  { terrain = "hills", kind = "blobs", amount = 11 },
+  { terrain = "ice", kind = "lakes", amount = 10 },
+]

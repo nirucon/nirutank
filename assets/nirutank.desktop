@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=NIRUTANK
+GenericName=Artillery game
+Comment=Retro hidden-grid artillery: hide your vehicles, find the enemy's
+Exec=nirutank
+TryExec=nirutank
+Icon=nirutank
+Terminal=false
+Categories=Game;StrategyGame;
+Keywords=tank;artillery;grid;game;retro;pixel;network;
+StartupWMClass=nirutank
