@@ -53,9 +53,10 @@ impl Cache {
     }
 }
 
+type AngleTables = HashMap<(i32, i32), std::rc::Rc<Vec<f32>>>;
+
 thread_local! {
-    static ANGLES: std::cell::RefCell<HashMap<(i32, i32), std::rc::Rc<Vec<f32>>>> =
-        std::cell::RefCell::new(HashMap::new());
+    static ANGLES: std::cell::RefCell<AngleTables> = std::cell::RefCell::new(HashMap::new());
 }
 
 /// The angle of every pixel of a `side` x `side` square around its point
